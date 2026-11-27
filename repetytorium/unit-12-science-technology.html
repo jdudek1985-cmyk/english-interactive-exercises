@@ -1,0 +1,2799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science and Technology – Challenge</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --accent: #0ea5e9;
+    --success: #16a34a;
+    --success-soft: #dcfce7;
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+    --warning: #d97706;
+    --warning-soft: #fef3c7;
+    --purple: #7c3aed;
+    --purple-soft: #f3e8ff;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0284c7 100%);
+    color: #fff;
+    padding: 16px 18px 20px;
+    box-shadow: 0 4px 20px rgba(30, 58, 138, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+
+  .header-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.2rem, 3.8vw, 1.65rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hud {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .hud-pill {
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hud-pill.streak-hot {
+    background: #f59e0b;
+    color: #1e1b4b;
+    border-color: #fde68a;
+    animation: popPulse 0.4s ease;
+  }
+
+  @keyframes popPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+
+  /* Navigation Tabs */
+  .nav-wrap {
+    max-width: 980px;
+    margin: 14px auto 0;
+    padding: 0 14px;
+  }
+
+  .nav-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 10px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.18s ease;
+    min-height: 44px;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  }
+
+  .tab-btn.done {
+    border-color: var(--success);
+  }
+
+  .tab-badge {
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.08);
+  }
+  .tab-btn.active .tab-badge {
+    background: rgba(255,255,255,0.22);
+    color: #fff;
+  }
+
+  /* Main Container */
+  main {
+    max-width: 980px;
+    margin: 12px auto 48px;
+    padding: 0 14px;
+  }
+
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeIn 0.25s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Game Header & Progress */
+  .game-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .game-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .instruction-line {
+    margin: 4px 0 14px;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    font-weight: 500;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    background: var(--border);
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    width: 0%;
+    transition: width 0.35s ease;
+    border-radius: 999px;
+  }
+
+  /* Buttons */
+  .btn {
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 11px 18px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+  }
+  .btn-primary:hover { background: var(--primary-hover); }
+
+  .btn-secondary {
+    background: var(--surface-soft);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+  .btn-secondary:hover { background: #e2e8f0; }
+
+  .btn-success {
+    background: var(--success);
+    color: #fff;
+  }
+
+  .btn-sm {
+    padding: 8px 13px;
+    font-size: 0.85rem;
+    min-height: 38px;
+  }
+
+  /* Feedback Box */
+  .feedback-box {
+    margin-top: 14px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: none;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .feedback-box.show { display: flex; animation: fadeIn 0.2s ease; }
+  .feedback-box.ok {
+    background: var(--success-soft);
+    color: #14532d;
+    border: 1px solid #86efac;
+  }
+  .feedback-box.err {
+    background: var(--danger-soft);
+    color: #7f1d1d;
+    border: 1px solid #fca5a5;
+  }
+  .feedback-box.info {
+    background: var(--warning-soft);
+    color: #78350f;
+    border: 1px solid #fcd34d;
+  }
+
+  /* City Builder Map */
+  .city-panel {
+    background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 100%);
+    border: 2px solid #bae6fd;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+
+  .city-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .city-title {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: #0c4a6e;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .city-counter {
+    background: #0284c7;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .city-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  @media (min-width: 680px) {
+    .city-grid { grid-template-columns: repeat(6, 1fr); }
+  }
+
+  .city-slot {
+    background: rgba(255, 255, 255, 0.72);
+    border: 2px dashed #94a3b8;
+    border-radius: 14px;
+    padding: 12px 8px;
+    text-align: center;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 98px;
+  }
+
+  .city-slot.unlocked {
+    background: #ffffff;
+    border: 2px solid #22c55e;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.14);
+    transform: translateY(-2px);
+  }
+
+  .city-icon {
+    font-size: 2rem;
+    line-height: 1.1;
+    margin-bottom: 6px;
+    filter: grayscale(1) opacity(0.35);
+    transition: filter 0.3s ease;
+  }
+
+  .city-slot.unlocked .city-icon {
+    filter: none;
+  }
+
+  .city-name {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .city-req {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* Home Screen Grid */
+  .home-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  @media (min-width: 640px) {
+    .home-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .mission-card {
+    background: var(--surface-soft);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .mission-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+  }
+
+  .mission-card h3 {
+    margin: 0 0 4px;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mission-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  /* GAME 1: MINESWEEPER */
+  .mine-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface-soft);
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .lives-display {
+    font-size: 1.25rem;
+    letter-spacing: 3px;
+  }
+
+  .mine-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .mine-tile {
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
+    border: 2px solid #cbd5e1;
+    background: linear-gradient(145deg, #3b82f6, #1d4ed8);
+    color: #fff;
+    font-weight: 800;
+    font-size: clamp(0.78rem, 2.5vw, 0.95rem);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(29, 78, 216, 0.22);
+    transition: transform 0.14s ease, background 0.2s ease;
+    word-break: break-word;
+  }
+
+  .mine-tile:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: linear-gradient(145deg, #2563eb, #1e40af);
+  }
+
+  .mine-tile.safe {
+    background: var(--success-soft);
+    border-color: var(--success);
+    color: #14532d;
+    box-shadow: none;
+    cursor: default;
+  }
+
+  .mine-tile.boom {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+    color: #7f1d1d;
+    box-shadow: none;
+    cursor: default;
+  }
+
+  /* Modal for Minesweeper Question */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 60;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+    animation: fadeIn 0.18s ease;
+  }
+
+  .modal-card {
+    background: var(--surface);
+    border-radius: 18px;
+    max-width: 500px;
+    width: 100%;
+    padding: 22px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
+  }
+
+  .option-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--surface-soft);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 15px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    min-height: 46px;
+    transition: all 0.15s ease;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .option-btn.correct {
+    background: var(--success-soft);
+    border-color: var(--success);
+    color: #14532d;
+  }
+
+  .option-btn.wrong {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+    color: #7f1d1d;
+  }
+
+  /* GAME 2: ERROR DETECTIVE */
+  .detective-passage {
+    background: var(--surface-soft);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    font-size: 1.08rem;
+    line-height: 2.1;
+    margin-bottom: 14px;
+  }
+
+  .word-token {
+    display: inline-block;
+    padding: 2px 6px;
+    margin: 1px 1px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: background 0.15s ease, border-color 0.15s ease;
+    font-weight: 500;
+  }
+
+  .word-token:hover {
+    background: #e0e7ff;
+    border-color: #a5b4fc;
+  }
+
+  .word-token.selected {
+    background: var(--warning-soft);
+    border-color: var(--warning);
+    font-weight: 700;
+  }
+
+  .word-token.fixed {
+    background: var(--success-soft);
+    border-color: var(--success);
+    color: #14532d;
+    font-weight: 800;
+    cursor: default;
+  }
+
+  .detective-picker {
+    background: #fff;
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 12px;
+    display: none;
+  }
+
+  .detective-picker.show {
+    display: block;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .picker-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  /* GAME 3: SENTENCE TRAIN */
+  .train-prompt-box {
+    background: var(--primary-soft);
+    border: 1.5px solid #bfdbfe;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .train-prompt-label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+
+  .train-direct {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .track-zone {
+    background: #f8fafc;
+    border: 2px dashed #94a3b8;
+    border-radius: 14px;
+    padding: 14px;
+    min-height: 76px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+
+  .track-zone.bridge-pass {
+    border-style: solid;
+    border-color: var(--success);
+    background: #f0fdf4;
+  }
+
+  .engine-badge {
+    background: #1e293b;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .wagon-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 54px;
+    padding: 10px;
+    background: var(--surface-soft);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .wagon {
+    background: #ffffff;
+    border: 2px solid #3b82f6;
+    color: #1e3a8a;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 9px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 3px 0 #93c5fd;
+    transition: transform 0.12s ease, background 0.15s ease;
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .wagon:hover {
+    background: #eff6ff;
+    transform: translateY(-1px);
+  }
+
+  .wagon.placed {
+    background: #dbeafe;
+    border-color: #2563eb;
+  }
+
+  .train-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  /* GAME 4: CHAT SIMULATOR */
+  .chat-window {
+    background: #e2e8f0;
+    border-radius: 16px;
+    padding: 14px;
+    max-height: 360px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .chat-bubble {
+    max-width: 82%;
+    padding: 11px 15px;
+    border-radius: 16px;
+    font-size: 0.96rem;
+    line-height: 1.45;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .chat-bubble.friend {
+    align-self: flex-start;
+    background: #ffffff;
+    color: var(--text);
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+
+  .chat-bubble.me {
+    align-self: flex-end;
+    background: var(--primary);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
+  }
+
+  .chat-sender {
+    font-size: 0.75rem;
+    font-weight: 800;
+    opacity: 0.75;
+    margin-bottom: 3px;
+    display: block;
+  }
+
+  /* GAME 5: ESCAPE ROOM */
+  .doors-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .door-pill {
+    padding: 10px 8px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    border: 2px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text-muted);
+  }
+
+  .door-pill.active {
+    border-color: var(--purple);
+    background: var(--purple-soft);
+    color: #5b21b6;
+  }
+
+  .door-pill.unlocked {
+    border-color: var(--success);
+    background: var(--success-soft);
+    color: #14532d;
+  }
+
+  .escape-box {
+    background: #faf5ff;
+    border: 2px solid #d8b4fe;
+    border-radius: 16px;
+    padding: 18px;
+  }
+
+  .keyword-tag {
+    display: inline-block;
+    background: #5b21b6;
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.82rem;
+    padding: 3px 10px;
+    border-radius: 8px;
+    letter-spacing: 0.05em;
+    margin-left: 6px;
+  }
+
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .bank-chip {
+    background: #fff;
+    border: 2px solid #c084fc;
+    color: #4c1d95;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    min-height: 42px;
+  }
+
+  .bank-chip:hover {
+    background: #f3e8ff;
+  }
+
+  /* Final Scoreboard */
+  .trophy-banner {
+    text-align: center;
+    padding: 20px 14px;
+    background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+    border-radius: 16px;
+    border: 2px solid #c7d2fe;
+    margin-bottom: 18px;
+  }
+
+  .rank-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #fff;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 7px 18px;
+    border-radius: 999px;
+    margin: 8px 0;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  .stat-card {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+
+  .stat-val {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .stat-lbl {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* Toast Notification for City Unlock */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(120px);
+    background: #0f172a;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    z-index: 80;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Confetti Canvas */
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 90;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<header>
+  <div class="header-inner">
+    <h1>🔬 Science and Technology – Challenge</h1>
+    <div class="hud">
+      <div class="hud-pill" title="Total points">⭐ <span id="hud-score">0</span> pts</div>
+      <div class="hud-pill" id="hud-streak-pill" title="Current streak">🔥 <span id="hud-streak">0</span></div>
+      <div class="hud-pill" title="City buildings unlocked">🏙️ <span id="hud-buildings">0/6</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="nav-wrap">
+  <nav class="nav-bar" aria-label="Game stages">
+    <button class="tab-btn active" data-screen="home" onclick="switchScreen('home')">🏠 Hub</button>
+    <button class="tab-btn" id="tab-mine" data-screen="mine" onclick="switchScreen('mine')">💣 1. Minesweeper <span class="tab-badge" id="badge-mine">0/12</span></button>
+    <button class="tab-btn" id="tab-detective" data-screen="detective" onclick="switchScreen('detective')">🕵️ 2. Error Detective <span class="tab-badge" id="badge-detective">0/9</span></button>
+    <button class="tab-btn" id="tab-train" data-screen="train" onclick="switchScreen('train')">🚂 3. Sentence Train <span class="tab-badge" id="badge-train">0/8</span></button>
+    <button class="tab-btn" id="tab-chat" data-screen="chat" onclick="switchScreen('chat')">💬 4. Chat Simulator <span class="tab-badge" id="badge-chat">0/8</span></button>
+    <button class="tab-btn" id="tab-escape" data-screen="escape" onclick="switchScreen('escape')">🔐 5. Escape Room <span class="tab-badge" id="badge-escape">0/4</span></button>
+    <button class="tab-btn" id="tab-scoreboard" data-screen="scoreboard" onclick="switchScreen('scoreboard')">🏆 Scoreboard</button>
+  </nav>
+</div>
+
+<main>
+  <!-- HOME / HUB SCREEN -->
+  <section id="screen-home" class="screen active">
+    <div class="card">
+      <div id="home-city-container"></div>
+
+      <h2 style="margin:0 0 6px; font-size:1.2rem;">Choose a Challenge</h2>
+      <p class="instruction-line" style="margin-top:0;">Complete all five challenges to build your Science &amp; Tech Town and unlock your final rank!</p>
+
+      <div class="home-grid">
+        <div class="mission-card">
+          <div>
+            <h3><span>💣 1. Minesweeper</span> <span class="tab-badge" id="home-stat-mine">0/12</span></h3>
+            <p>Clear the 4×4 grid by solving gadget, Internet, and science vocabulary clues without hitting mines.</p>
+          </div>
+          <button class="btn btn-primary" onclick="switchScreen('mine')">Play Minesweeper</button>
+        </div>
+
+        <div class="mission-card">
+          <div>
+            <h3><span>🕵️ 2. Error Detective</span> <span class="tab-badge" id="home-stat-detective">0/9</span></h3>
+            <p>Read three school tech reports, tap the reported-speech mistakes, and fix every bug.</p>
+          </div>
+          <button class="btn btn-primary" onclick="switchScreen('detective')">Play Error Detective</button>
+        </div>
+
+        <div class="mission-card">
+          <div>
+            <h3><span>🚂 3. Sentence Train</span> <span class="tab-badge" id="home-stat-train">0/8</span></h3>
+            <p>Connect the wagons in the right word order so the reported-speech train can cross the bridge.</p>
+          </div>
+          <button class="btn btn-primary" onclick="switchScreen('train')">Play Sentence Train</button>
+        </div>
+
+        <div class="mission-card">
+          <div>
+            <h3><span>💬 4. Chat Simulator</span> <span class="tab-badge" id="home-stat-chat">0/8</span></h3>
+            <p>Message your classmate about a science project, phone trouble, and cool inventions.</p>
+          </div>
+          <button class="btn btn-primary" onclick="switchScreen('chat')">Play Chat Simulator</button>
+        </div>
+
+        <div class="mission-card" style="grid-column: 1 / -1;">
+          <div>
+            <h3><span>🔐 5. Escape Room (Finale)</span> <span class="tab-badge" id="home-stat-escape">0/4 doors</span></h3>
+            <p>Unlock four lab doors using vocabulary clues, collocations, and key-word transformations.</p>
+          </div>
+          <button class="btn btn-primary" onclick="switchScreen('escape')">Enter Escape Room</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME 1: MINESWEEPER -->
+  <section id="screen-mine" class="screen">
+    <div class="card">
+      <div class="game-top">
+        <h2 class="game-title">💣 Minesweeper</h2>
+        <button class="btn btn-secondary btn-sm" onclick="initMinesweeper(true)">🔄 New Grid / Restart</button>
+      </div>
+      <p class="instruction-line">Tap a closed tile and choose the right word or collocation to clear it safely.</p>
+
+      <div class="progress-wrap"><div class="progress-fill" id="prog-mine"></div></div>
+
+      <div class="mine-status">
+        <div><strong>Lives:</strong> <span class="lives-display" id="mine-lives">❤️❤️❤️</span></div>
+        <div><strong>Cleared:</strong> <span id="mine-cleared">0</span> / 12 safe tiles</div>
+      </div>
+
+      <div class="mine-grid" id="mine-grid"></div>
+      <div class="feedback-box" id="mine-feedback"></div>
+    </div>
+  </section>
+
+  <!-- GAME 2: ERROR DETECTIVE -->
+  <section id="screen-detective" class="screen">
+    <div class="card">
+      <div class="game-top">
+        <h2 class="game-title">🕵️ Error Detective</h2>
+        <span class="hud-pill" style="background:var(--primary-soft); color:var(--primary); border-color:#bfdbfe;" id="detective-case-label">Case 1 of 3</span>
+      </div>
+      <p class="instruction-line">Tap any word with a reported-speech mistake, then choose the correct form.</p>
+
+      <div class="progress-wrap"><div class="progress-fill" id="prog-detective"></div></div>
+
+      <div id="detective-intro" style="font-weight:700; margin-bottom:8px; color:var(--primary);"></div>
+      <div class="detective-passage" id="detective-passage"></div>
+
+      <div class="detective-picker" id="detective-picker">
+        <div id="picker-prompt" style="font-weight:700;"></div>
+        <div class="picker-choices" id="picker-choices"></div>
+      </div>
+
+      <div class="feedback-box" id="detective-feedback"></div>
+
+      <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <span id="detective-remaining" style="font-weight:700; color:var(--text-muted);"></span>
+        <button class="btn btn-primary" id="detective-next-btn" style="display:none;" onclick="nextDetectiveCase()">Next Case ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME 3: SENTENCE TRAIN -->
+  <section id="screen-train" class="screen">
+    <div class="card">
+      <div class="game-top">
+        <h2 class="game-title">🚂 Sentence Train</h2>
+        <button class="btn btn-secondary btn-sm" onclick="shuffleCurrentTrain()">🔀 Shuffle Wagons</button>
+      </div>
+      <p class="instruction-line">Tap the wagons in the right order to build the reported sentence and cross the bridge.</p>
+
+      <div class="progress-wrap"><div class="progress-fill" id="prog-train"></div></div>
+
+      <div class="train-prompt-box">
+        <div class="train-prompt-label" id="train-counter">Sentence 1 of 8</div>
+        <div class="train-direct" id="train-direct"></div>
+      </div>
+
+      <div style="font-size:0.85rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">Your Train (tap a wagon to remove it):</div>
+      <div class="track-zone" id="train-track">
+        <span class="engine-badge">🚂 Engine</span>
+      </div>
+
+      <div style="font-size:0.85rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">Available Wagons (tap to attach):</div>
+      <div class="wagon-pool" id="train-pool"></div>
+
+      <div class="train-actions">
+        <button class="btn btn-primary" id="train-check-btn" onclick="checkTrain()">✅ Check Train</button>
+        <button class="btn btn-secondary" id="train-clear-btn" onclick="resetCurrentTrain()">↩️ Clear Track</button>
+        <button class="btn btn-success" id="train-next-btn" style="display:none;" onclick="nextTrain()">Next Train ➡️</button>
+      </div>
+
+      <div class="feedback-box" id="train-feedback"></div>
+    </div>
+  </section>
+
+  <!-- GAME 4: CHAT SIMULATOR -->
+  <section id="screen-chat" class="screen">
+    <div class="card">
+      <div class="game-top">
+        <h2 class="game-title">💬 Chat Simulator</h2>
+        <span class="hud-pill" style="background:var(--success-soft); color:#14532d; border-color:#86efac;">● Leo is online</span>
+      </div>
+      <p class="instruction-line">Pick the most natural and accurate reply to keep the chat going.</p>
+
+      <div class="progress-wrap"><div class="progress-fill" id="prog-chat"></div></div>
+
+      <div class="chat-window" id="chat-window"></div>
+
+      <div id="chat-options-wrap">
+        <div style="font-size:0.85rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">Choose your reply:</div>
+        <div class="option-list" id="chat-options"></div>
+      </div>
+
+      <div class="feedback-box" id="chat-feedback"></div>
+      <div style="margin-top:12px; text-align:right;">
+        <button class="btn btn-primary" id="chat-next-btn" style="display:none;" onclick="nextChatTurn()">Continue Chat ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME 5: ESCAPE ROOM -->
+  <section id="screen-escape" class="screen">
+    <div class="card">
+      <div class="game-top">
+        <h2 class="game-title">🔐 Escape Room</h2>
+        <span class="hud-pill" style="background:var(--purple-soft); color:#5b21b6; border-color:#d8b4fe;" id="escape-door-label">Door 1 of 4</span>
+      </div>
+      <p class="instruction-line">Solve two puzzles at each locked door to crack the code and escape the lab.</p>
+
+      <div class="progress-wrap"><div class="progress-fill" id="prog-escape"></div></div>
+
+      <div class="doors-bar" id="doors-bar"></div>
+
+      <div class="escape-box" id="escape-box">
+        <div id="escape-puzzle-tag" style="font-size:0.82rem; font-weight:800; color:#6b21a8; text-transform:uppercase; margin-bottom:6px;"></div>
+        <div id="escape-prompt" style="font-size:1.05rem; font-weight:700; margin-bottom:10px;"></div>
+        <div id="escape-sub" style="font-size:0.96rem; margin-bottom:12px;"></div>
+        <div id="escape-choices"></div>
+      </div>
+
+      <div class="feedback-box" id="escape-feedback"></div>
+
+      <div style="margin-top:14px; text-align:right;">
+        <button class="btn btn-primary" id="escape-next-btn" style="display:none;" onclick="nextEscapeStep()">Next Puzzle ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL SCOREBOARD -->
+  <section id="screen-scoreboard" class="screen">
+    <div class="card">
+      <div class="trophy-banner">
+        <div style="font-size:3rem;">🏆</div>
+        <h2 style="margin:4px 0; font-size:1.45rem;">Challenge Scoreboard</h2>
+        <div class="rank-badge" id="final-rank">Tech Explorer</div>
+        <p id="final-summary-text" style="margin:6px 0 0; color:var(--text-muted); font-weight:600;"></p>
+
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-val" id="stat-points">0</div>
+            <div class="stat-lbl">Total Points</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="stat-correct">0</div>
+            <div class="stat-lbl">Correct Answers</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="stat-best-streak">0</div>
+            <div class="stat-lbl">Best Streak</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="score-city-container"></div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:16px;">
+        <button class="btn btn-primary" onclick="resetEntireApp()">🔄 Play Again</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MINESWEEPER QUESTION MODAL -->
+<div class="modal-backdrop" id="mine-modal">
+  <div class="modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <span style="font-weight:800; color:var(--primary); font-size:0.9rem;" id="modal-tile-label">Tile #1</span>
+      <button class="btn btn-secondary btn-sm" id="modal-close-btn" onclick="closeMineModal()">✕ Close</button>
+    </div>
+    <div id="modal-question" style="font-size:1.05rem; font-weight:700; line-height:1.45;"></div>
+    <div class="option-list" id="modal-options"></div>
+    <div class="feedback-box" id="modal-feedback"></div>
+    <div style="margin-top:14px; text-align:right;">
+      <button class="btn btn-primary" id="modal-continue-btn" style="display:none;" onclick="closeMineModal()">Back to Grid</button>
+    </div>
+  </div>
+</div>
+
+<!-- CITY UNLOCK TOAST -->
+<div class="toast" id="city-toast">🏙️ New building unlocked!</div>
+
+<script>
+/* =========================================================
+   UTILITY FUNCTIONS
+========================================================= */
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+const PRAISE = ["Spot on!", "Brilliant!", "Nailed it!", "Awesome work!", "You've got it!", "Super sharp!"];
+const ENCOURAGE = ["Nearly — here's why:", "Not quite — check this:", "Good try — look closely:", "Oops! Remember:"];
+
+function randomPraise() {
+  return PRAISE[Math.floor(Math.random() * PRAISE.length)];
+}
+function randomEncourage() {
+  return ENCOURAGE[Math.floor(Math.random() * ENCOURAGE.length)];
+}
+
+/* =========================================================
+   GLOBAL STATE & CITY BUILDER
+========================================================= */
+const BUILDINGS = [
+  { id: "lab", icon: "🧪", name: "Science Lab", req: 5 },
+  { id: "wifi", icon: "📡", name: "Wi-Fi Tower", req: 10 },
+  { id: "library", icon: "📚", name: "Digital Library", req: 15 },
+  { id: "coding", icon: "💻", name: "Coding School", req: 20 },
+  { id: "observatory", icon: "🔭", name: "Observatory", req: 25 },
+  { id: "museum", icon: "🏛️", name: "Tech Museum", req: 30 }
+];
+
+const state = {
+  score: 0,
+  streak: 0,
+  bestStreak: 0,
+  totalCorrect: 0,
+  unlockedBuildings: 0,
+  completedGames: {
+    mine: false,
+    detective: false,
+    train: false,
+    chat: false,
+    escape: false
+  }
+};
+
+function recordAnswer(isCorrect, points = 10) {
+  if (isCorrect) {
+    state.streak += 1;
+    if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+    const bonus = state.streak >= 3 ? 5 : 0;
+    state.score += points + bonus;
+    state.totalCorrect += 1;
+
+    const newUnlocked = Math.min(6, Math.floor(state.totalCorrect / 5));
+    if (newUnlocked > state.unlockedBuildings) {
+      state.unlockedBuildings = newUnlocked;
+      const b = BUILDINGS[newUnlocked - 1];
+      showToast(`🏙️ Unlocked: ${b.icon} ${b.name}!`);
+    }
+  } else {
+    state.streak = 0;
+  }
+  updateHUD();
+  renderCityMaps();
+}
+
+function updateHUD() {
+  document.getElementById("hud-score").textContent = state.score;
+  document.getElementById("hud-streak").textContent = state.streak >= 3 ? `${state.streak} in a row!` : state.streak;
+  const streakPill = document.getElementById("hud-streak-pill");
+  if (state.streak >= 3) {
+    streakPill.classList.add("streak-hot");
+  } else {
+    streakPill.classList.remove("streak-hot");
+  }
+  document.getElementById("hud-buildings").textContent = `${state.unlockedBuildings}/6`;
+}
+
+function renderCityMaps() {
+  const html = `
+    <div class="city-panel">
+      <div class="city-header">
+        <div class="city-title">🏙️ Science &amp; Tech Town</div>
+        <div class="city-counter">Buildings unlocked: ${state.unlockedBuildings}/6</div>
+      </div>
+      <div class="city-grid">
+        ${BUILDINGS.map((b, idx) => {
+          const unlocked = idx < state.unlockedBuildings;
+          return `
+            <div class="city-slot ${unlocked ? "unlocked" : ""}">
+              <div class="city-icon">${b.icon}</div>
+              <div class="city-name">${b.name}</div>
+              <div class="city-req">${unlocked ? "Unlocked!" : `${b.req} correct`}</div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  `;
+  document.getElementById("home-city-container").innerHTML = html;
+  document.getElementById("score-city-container").innerHTML = html;
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("city-toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+}
+
+function switchScreen(name) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(`screen-${name}`).classList.add("active");
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.screen === name);
+  });
+  if (name === "scoreboard") renderScoreboard();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* =========================================================
+   CONFETTI CELEBRATION
+========================================================= */
+function launchConfetti() {
+  const canvas = document.getElementById("confetti-canvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const colours = ["#2563eb", "#16a34a", "#f59e0b", "#ec4899", "#8b5cf6", "#06b6d4"];
+  const pieces = Array.from({ length: 90 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 200,
+    w: 7 + Math.random() * 7,
+    h: 5 + Math.random() * 6,
+    color: colours[Math.floor(Math.random() * colours.length)],
+    vy: 2.5 + Math.random() * 4,
+    vx: -2 + Math.random() * 4,
+    rot: Math.random() * Math.PI * 2,
+    vrot: -0.1 + Math.random() * 0.2
+  }));
+
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vrot;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    frame++;
+    if (frame < 130) {
+      requestAnimationFrame(draw);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+  draw();
+}
+
+/* =========================================================
+   GAME 1: MINESWEEPER (16 tiles: 12 safe questions + 4 mines)
+   Note: Every closed tile holds a question. Answering right
+   reveals it as safe (12 safe tiles needed to clear!). Answering
+   wrong triggers a mine and costs 1 of 3 lives.
+========================================================= */
+const MINE_QUESTIONS = [
+  {
+    id: "m1",
+    label: "discover",
+    prompt: "Astronomers recently managed to ______ a new Earth-sized planet outside our solar system.",
+    options: [
+      { id: "a", text: "discover", correct: true },
+      { id: "b", text: "invent", correct: false },
+      { id: "c", text: "install", correct: false },
+      { id: "d", text: "type", correct: false }
+    ],
+    explanation: "Planets already exist in space, so scientists 'discover' them; they 'invent' new machines."
+  },
+  {
+    id: "m2",
+    label: "carry out",
+    prompt: "In Friday's chemistry lesson, our group will ______ an experiment on clean water.",
+    options: [
+      { id: "a", text: "carry out", correct: true },
+      { id: "b", text: "make", correct: false },
+      { id: "c", text: "plug in", correct: false },
+      { id: "d", text: "post", correct: false }
+    ],
+    explanation: "We say 'do' or 'carry out an experiment/research', never 'make an experiment'."
+  },
+  {
+    id: "m3",
+    label: "hardware",
+    prompt: "My laptop won't turn on because the battery and motherboard are damaged. It's a ______ problem.",
+    options: [
+      { id: "a", text: "hardware", correct: true },
+      { id: "b", text: "software", correct: false },
+      { id: "c", text: "browser", correct: false },
+      { id: "d", text: "folder", correct: false }
+    ],
+    explanation: "Physical electronic parts like a battery or motherboard are 'hardware'; programs are 'software'."
+  },
+  {
+    id: "m4",
+    label: "take a selfie",
+    prompt: "Before the school concert started, Mia and her friends used a stick to ______ together.",
+    options: [
+      { id: "a", text: "take a selfie", correct: true },
+      { id: "b", text: "make a selfie", correct: false },
+      { id: "c", text: "scan a selfie", correct: false },
+      { id: "d", text: "charge a selfie", correct: false }
+    ],
+    explanation: "The natural English collocation is 'take a selfie' (never 'make a selfie')."
+  },
+  {
+    id: "m5",
+    label: "router",
+    prompt: "The Internet is super slow upstairs because our ______ is hidden inside a metal cupboard downstairs.",
+    options: [
+      { id: "a", text: "router", correct: true },
+      { id: "b", text: "scanner", correct: false },
+      { id: "c", text: "keyboard", correct: false },
+      { id: "d", text: "remote control", correct: false }
+    ],
+    explanation: "A 'router' is the device that sends a Wi-Fi signal around a home or school building."
+  },
+  {
+    id: "m6",
+    label: "pop-ups",
+    prompt: "When I opened that free game website, three annoying advert ______ suddenly appeared on my screen.",
+    options: [
+      { id: "a", text: "pop-ups", correct: true },
+      { id: "b", text: "podcasts", correct: false },
+      { id: "c", text: "speakers", correct: false },
+      { id: "d", text: "folders", correct: false }
+    ],
+    explanation: "'Pop-ups' are small windows (often adverts) that jump onto your screen suddenly."
+  },
+  {
+    id: "m7",
+    label: "anti-virus",
+    prompt: "You should always update your ______ software so harmful programs cannot damage your PC.",
+    options: [
+      { id: "a", text: "anti-virus", correct: true },
+      { id: "b", text: "remote", correct: false },
+      { id: "c", text: "digital", correct: false },
+      { id: "d", text: "volume", correct: false }
+    ],
+    explanation: "'Anti-virus software' protects a computer against a 'virus' (a harmful program)."
+  },
+  {
+    id: "m8",
+    label: "charge",
+    prompt: "I only have 3% battery left! Can I plug in my cable here to ______ my phone?",
+    options: [
+      { id: "a", text: "charge", correct: true },
+      { id: "b", text: "connect", correct: false },
+      { id: "c", text: "download", correct: false },
+      { id: "d", text: "invent", correct: false }
+    ],
+    explanation: "Putting electricity into a phone or battery is 'charge a phone/battery'."
+  },
+  {
+    id: "m9",
+    label: "come up with",
+    prompt: "Our robotics team needs to ______ a clever idea for the science fair by Monday.",
+    options: [
+      { id: "a", text: "come up with", correct: true },
+      { id: "b", text: "find out", correct: false },
+      { id: "c", text: "print out", correct: false },
+      { id: "d", text: "plug in", correct: false }
+    ],
+    explanation: "'Come up with an idea' means think of a new idea or solution; 'find out' means get information."
+  },
+  {
+    id: "m10",
+    label: "browser",
+    prompt: "Which ______ do you usually use to surf the web and open school websites?",
+    options: [
+      { id: "a", text: "browser", correct: true },
+      { id: "b", text: "printer", correct: false },
+      { id: "c", text: "flash drive", correct: false },
+      { id: "d", text: "monitor", correct: false }
+    ],
+    explanation: "A 'browser' is the program used to view websites and surf the web."
+  },
+  {
+    id: "m11",
+    label: "moderator",
+    prompt: "When someone posted rude comments on the student forum, the ______ deleted them immediately.",
+    options: [
+      { id: "a", text: "moderator", correct: true },
+      { id: "b", text: "web designer", correct: false },
+      { id: "c", text: "programmer", correct: false },
+      { id: "d", text: "hacker", correct: false }
+    ],
+    explanation: "A 'moderator' checks online forums and removes bad or rule-breaking posts."
+  },
+  {
+    id: "m12",
+    label: "headphones",
+    prompt: "My sister is studying in the living room, so I'm wearing ______ to listen to music quietly.",
+    options: [
+      { id: "a", text: "headphones", correct: true },
+      { id: "b", text: "speakers", correct: false },
+      { id: "c", text: "USB sticks", correct: false },
+      { id: "d", text: "scanners", correct: false }
+    ],
+    explanation: "'Headphones' let you listen privately, whereas 'speakers' play sound out loud."
+  },
+  {
+    id: "m13",
+    label: "signal",
+    prompt: "Inside the underground train station, my phone had no ______ so I couldn't send a text.",
+    options: [
+      { id: "a", text: "signal", correct: true },
+      { id: "b", text: "volume", correct: false },
+      { id: "c", text: "software", correct: false },
+      { id: "d", text: "screen", correct: false }
+    ],
+    explanation: "Mobile connection strength in a place is called '(phone) signal'."
+  },
+  {
+    id: "m14",
+    label: "crash",
+    prompt: "Save your history essay every ten minutes in case the old computer decides to ______!",
+    options: [
+      { id: "a", text: "crash", correct: true },
+      { id: "b", text: "scan", correct: false },
+      { id: "c", text: "invent", correct: false },
+      { id: "d", text: "post", correct: false }
+    ],
+    explanation: "When a computer or program stops working suddenly, we say it 'crashes'."
+  },
+  {
+    id: "m15",
+    label: "USB stick",
+    prompt: "I saved my slideshow onto a small ______ so I could open it on the classroom computer.",
+    options: [
+      { id: "a", text: "USB stick", correct: true },
+      { id: "b", text: "remote control", correct: false },
+      { id: "c", text: "selfie stick", correct: false },
+      { id: "d", text: "video camera", correct: false }
+    ],
+    explanation: "A 'USB stick' (also called a flash drive or memory stick) carries digital files between computers."
+  },
+  {
+    id: "m16",
+    label: "AI",
+    prompt: "This new study app uses ______ to check our pronunciation and create custom quizzes.",
+    options: [
+      { id: "a", text: "artificial intelligence", correct: true },
+      { id: "b", text: "a digital camera", correct: false },
+      { id: "c", text: "a printer", correct: false },
+      { id: "d", text: "hardware", correct: false }
+    ],
+    explanation: "'Artificial intelligence (AI)' refers to computer systems that perform tasks usually needing human intelligence."
+  }
+];
+
+let mineState = {
+  tiles: [],
+  lives: 3,
+  cleared: 0,
+  targetSafe: 12,
+  activeTileIdx: null,
+  gameOver: false
+};
+
+function initMinesweeper(isRestart = false) {
+  const chosen = shuffleArray(MINE_QUESTIONS).slice(0, 16);
+  mineState = {
+    tiles: chosen.map((q, idx) => ({
+      index: idx,
+      question: q,
+      status: "closed" // closed | safe | boom
+    })),
+    lives: 3,
+    cleared: 0,
+    targetSafe: 12,
+    activeTileIdx: null,
+    gameOver: false
+  };
+  const fb = document.getElementById("mine-feedback");
+  fb.className = "feedback-box";
+  fb.innerHTML = "";
+  renderMinesweeper();
+  if (isRestart) showToast("🔄 Grid shuffled! 3 lives restored.");
+}
+
+function renderMinesweeper() {
+  document.getElementById("mine-lives").textContent =
+    "❤️".repeat(mineState.lives) + "🖤".repeat(3 - mineState.lives);
+  document.getElementById("mine-cleared").textContent = mineState.cleared;
+
+  const pct = Math.min(100, Math.round((mineState.cleared / mineState.targetSafe) * 100));
+  document.getElementById("prog-mine").style.width = `${pct}%`;
+  document.getElementById("badge-mine").textContent = `${mineState.cleared}/12`;
+  document.getElementById("home-stat-mine").textContent = `${mineState.cleared}/12`;
+
+  const grid = document.getElementById("mine-grid");
+  grid.innerHTML = mineState.tiles.map(tile => {
+    if (tile.status === "safe") {
+      return `<button class="mine-tile safe" disabled>✅<br>${tile.question.label}</button>`;
+    }
+    if (tile.status === "boom") {
+      return `<button class="mine-tile boom" disabled>💥<br>Mine!</button>`;
+    }
+    return `<button class="mine-tile" ${mineState.gameOver ? "disabled" : ""} onclick="openMineTile(${tile.index})">❓<br>Tile ${tile.index + 1}</button>`;
+  }).join("");
+}
+
+function openMineTile(idx) {
+  if (mineState.gameOver) return;
+  const tile = mineState.tiles[idx];
+  if (tile.status !== "closed") return;
+
+  mineState.activeTileIdx = idx;
+  const q = tile.question;
+  const shuffledOpts = shuffleArray(q.options);
+
+  document.getElementById("modal-tile-label").textContent = `Tile #${idx + 1}`;
+  document.getElementById("modal-question").textContent = q.prompt;
+  const mfb = document.getElementById("modal-feedback");
+  mfb.className = "feedback-box";
+  mfb.innerHTML = "";
+  document.getElementById("modal-continue-btn").style.display = "none";
+  document.getElementById("modal-close-btn").style.display = "inline-flex";
+
+  const optBox = document.getElementById("modal-options");
+  optBox.innerHTML = shuffledOpts.map(opt => `
+    <button class="option-btn" data-opt-id="${opt.id}" onclick="answerMineTile('${opt.id}')">${opt.text}</button>
+  `).join("");
+
+  document.getElementById("mine-modal").classList.add("open");
+}
+
+function answerMineTile(optId) {
+  const tile = mineState.tiles[mineState.activeTileIdx];
+  const q = tile.question;
+  const chosen = q.options.find(o => o.id === optId);
+  const correctOpt = q.options.find(o => o.correct);
+
+  document.querySelectorAll("#modal-options .option-btn").forEach(btn => {
+    btn.disabled = true;
+    const id = btn.dataset.optId;
+    if (id === correctOpt.id) btn.classList.add("correct");
+    else if (id === optId) btn.classList.add("wrong");
+  });
+
+  document.getElementById("modal-close-btn").style.display = "none";
+  document.getElementById("modal-continue-btn").style.display = "inline-flex";
+
+  const mfb = document.getElementById("modal-feedback");
+  if (chosen.correct) {
+    tile.status = "safe";
+    mineState.cleared += 1;
+    recordAnswer(true, 10);
+    mfb.className = "feedback-box show ok";
+    mfb.innerHTML = `<div><strong>${randomPraise()} Safe tile!</strong><br>${q.explanation}</div>`;
+  } else {
+    tile.status = "boom";
+    mineState.lives -= 1;
+    recordAnswer(false, 0);
+    mfb.className = "feedback-box show err";
+    mfb.innerHTML = `<div><strong>💥 Boom! That tile was a mine.</strong> Correct answer: <u>${correctOpt.text}</u>.<br>${q.explanation}</div>`;
+  }
+
+  renderMinesweeper();
+  checkMinesweeperEnd();
+}
+
+function closeMineModal() {
+  document.getElementById("mine-modal").classList.remove("open");
+}
+
+function checkMinesweeperEnd() {
+  const fb = document.getElementById("mine-feedback");
+  if (mineState.cleared >= mineState.targetSafe) {
+    mineState.gameOver = true;
+    renderMinesweeper();
+    fb.className = "feedback-box show ok";
+    fb.innerHTML = `<div><strong>🎉 Field Cleared!</strong> You uncovered all 12 safe vocabulary tiles! <button class="btn btn-primary btn-sm" style="margin-left:8px;" onclick="switchScreen('detective')">Next: Error Detective ➡️</button></div>`;
+    if (!state.completedGames.mine) {
+      state.completedGames.mine = true;
+      document.getElementById("tab-mine").classList.add("done");
+      launchConfetti();
+    }
+  } else if (mineState.lives <= 0) {
+    mineState.gameOver = true;
+    renderMinesweeper();
+    fb.className = "feedback-box show err";
+    fb.innerHTML = `<div><strong>💥 Out of lives!</strong> Tap <em>New Grid / Restart</em> above to try a fresh board.</div>`;
+  }
+}
+
+/* =========================================================
+   GAME 2: ERROR DETECTIVE (3 passages x 3 errors = 9 errors)
+   Each token has an explicit unique ID. Correct tokens trigger
+   a gentle message; error tokens open a dropdown/choice box.
+========================================================= */
+const DETECTIVE_CASES = [
+  {
+    id: "case1",
+    title: "Case 1: The Broken Classroom Printer",
+    tokens: [
+      { id: "c1_1", text: "Yesterday" },
+      { id: "c1_2", text: "morning," },
+      { id: "c1_3", text: "Oliver" },
+      { id: "c1_4", text: "said", isError: true, correct: "told", choices: ["told", "asked", "spoke"], explanation: "Use 'told' (not 'said') when there is an object ('us')." },
+      { id: "c1_5", text: "us" },
+      { id: "c1_6", text: "that" },
+      { id: "c1_7", text: "the" },
+      { id: "c1_8", text: "classroom" },
+      { id: "c1_9", text: "printer" },
+      { id: "c1_10", text: "is", isError: true, correct: "was", choices: ["was", "were", "has been"], explanation: "In reported speech, present simple 'is' backshifts to past simple 'was'." },
+      { id: "c1_11", text: "broken." },
+      { id: "c1_12", text: "He" },
+      { id: "c1_13", text: "added" },
+      { id: "c1_14", text: "that" },
+      { id: "c1_15", text: "he" },
+      { id: "c1_16", text: "will", isError: true, correct: "would", choices: ["would", "can", "shall"], explanation: "In reported speech, 'will' changes to 'would'." },
+      { id: "c1_17", text: "download" },
+      { id: "c1_18", text: "new" },
+      { id: "c1_19", text: "software" },
+      { id: "c1_20", text: "to" },
+      { id: "c1_21", text: "fix" },
+      { id: "c1_22", text: "it." }
+    ]
+  },
+  {
+    id: "case2",
+    title: "Case 2: Science Fair Interview",
+    tokens: [
+      { id: "c2_1", text: "During" },
+      { id: "c2_2", text: "science" },
+      { id: "c2_3", text: "club," },
+      { id: "c2_4", text: "Mrs" },
+      { id: "c2_5", text: "Patel" },
+      { id: "c2_6", text: "asked" },
+      { id: "c2_7", text: "me" },
+      { id: "c2_8", text: "if" },
+      { id: "c2_9", text: "could I", isError: true, correct: "I could", choices: ["I could", "can I", "did I"], explanation: "Reported questions use statement word order ('if I could', not 'if could I')." },
+      { id: "c2_10", text: "carry out" },
+      { id: "c2_11", text: "the" },
+      { id: "c2_12", text: "experiment" },
+      { id: "c2_13", text: "tomorrow.", isError: true, correct: "the next day.", choices: ["the next day.", "yesterday.", "today."], explanation: "In reported speech, 'tomorrow' shifts to 'the next day' or 'the following day'." },
+      { id: "c2_14", text: "She" },
+      { id: "c2_15", text: "also" },
+      { id: "c2_16", text: "said" },
+      { id: "c2_17", text: "we" },
+      { id: "c2_18", text: "must", isError: true, correct: "had to", choices: ["had to", "have to", "musted"], explanation: "In reported speech, 'must' changes to 'had to'." },
+      { id: "c2_19", text: "wear" },
+      { id: "c2_20", text: "safety" },
+      { id: "c2_21", text: "glasses." }
+    ]
+  },
+  {
+    id: "case3",
+    title: "Case 3: Suspicious Pop-up Alert",
+    tokens: [
+      { id: "c3_1", text: "Chloe" },
+      { id: "c3_2", text: "asked" },
+      { id: "c3_3", text: "her" },
+      { id: "c3_4", text: "brother" },
+      { id: "c3_5", text: "what" },
+      { id: "c3_6", text: "was he", isError: true, correct: "he was", choices: ["he was", "is he", "he is"], explanation: "In reported wh- questions, put the subject before the verb ('what he was')." },
+      { id: "c3_7", text: "doing" },
+      { id: "c3_8", text: "on" },
+      { id: "c3_9", text: "her" },
+      { id: "c3_10", text: "laptop." },
+      { id: "c3_11", text: "He" },
+      { id: "c3_12", text: "told" },
+      { id: "c3_13", text: "her" },
+      { id: "c3_14", text: "he" },
+      { id: "c3_15", text: "clicked", isError: true, correct: "had clicked", choices: ["had clicked", "clicks", "clicking"], explanation: "Past simple 'clicked' backshifts to past perfect 'had clicked'." },
+      { id: "c3_16", text: "a" },
+      { id: "c3_17", text: "pop-up" },
+      { id: "c3_18", text: "yesterday.", isError: true, correct: "the day before.", choices: ["the day before.", "tomorrow.", "now."], explanation: "In reported speech, 'yesterday' becomes 'the day before'." }
+    ]
+  }
+];
+
+let detectiveState = {
+  cases: [],
+  caseIdx: 0,
+  fixedIds: new Set(),
+  selectedTokenId: null
+};
+
+function initDetective() {
+  detectiveState = {
+    cases: DETECTIVE_CASES.map(c => ({ ...c })),
+    caseIdx: 0,
+    fixedIds: new Set(),
+    selectedTokenId: null
+  };
+  renderDetective();
+}
+
+function renderDetective() {
+  const totalErrors = detectiveState.cases.reduce((acc, c) => acc + c.tokens.filter(t => t.isError).length, 0);
+  const fixedCount = detectiveState.fixedIds.size;
+
+  const pct = Math.round((fixedCount / totalErrors) * 100);
+  document.getElementById("prog-detective").style.width = `${pct}%`;
+  document.getElementById("badge-detective").textContent = `${fixedCount}/${totalErrors}`;
+  document.getElementById("home-stat-detective").textContent = `${fixedCount}/${totalErrors}`;
+
+  const curCase = detectiveState.cases[detectiveState.caseIdx];
+  document.getElementById("detective-case-label").textContent = `Case ${detectiveState.caseIdx + 1} of ${detectiveState.cases.length}`;
+  document.getElementById("detective-intro").textContent = curCase.title;
+
+  const passageEl = document.getElementById("detective-passage");
+  passageEl.innerHTML = curCase.tokens.map(tok => {
+    const isFixed = detectiveState.fixedIds.has(tok.id);
+    const isSelected = detectiveState.selectedTokenId === tok.id;
+    const displayText = isFixed ? tok.correct : tok.text;
+    const cls = ["word-token", isFixed ? "fixed" : "", isSelected ? "selected" : ""].filter(Boolean).join(" ");
+    return `<span class="${cls}" onclick="tapDetectiveToken('${tok.id}')">${displayText}</span>`;
+  }).join(" ");
+
+  const caseErrors = curCase.tokens.filter(t => t.isError);
+  const caseFixed = caseErrors.filter(t => detectiveState.fixedIds.has(t.id)).length;
+  const remaining = caseErrors.length - caseFixed;
+
+  document.getElementById("detective-remaining").textContent =
+    remaining > 0 ? `Bugs left in this text: ${remaining}` : "✅ All bugs fixed in this case!";
+
+  const nextBtn = document.getElementById("detective-next-btn");
+  if (remaining === 0 && detectiveState.caseIdx < detectiveState.cases.length - 1) {
+    nextBtn.style.display = "inline-flex";
+  } else {
+    nextBtn.style.display = "none";
+  }
+}
+
+function tapDetectiveToken(tokenId) {
+  const curCase = detectiveState.cases[detectiveState.caseIdx];
+  const tok = curCase.tokens.find(t => t.id === tokenId);
+  if (!tok || detectiveState.fixedIds.has(tokenId)) return;
+
+  const picker = document.getElementById("detective-picker");
+  const fb = document.getElementById("detective-feedback");
+
+  if (!tok.isError) {
+    detectiveState.selectedTokenId = null;
+    picker.classList.remove("show");
+    renderDetective();
+    fb.className = "feedback-box show info";
+    fb.innerHTML = `<div>🧐 <strong>"${tok.text}"</strong> — That one's fine — keep looking!</div>`;
+    return;
+  }
+
+  detectiveState.selectedTokenId = tokenId;
+  fb.className = "feedback-box";
+  renderDetective();
+
+  document.getElementById("picker-prompt").innerHTML = `Replace <span style="color:var(--danger); text-decoration:underline;">${tok.text}</span> with:`;
+  const choices = shuffleArray(tok.choices);
+  document.getElementById("picker-choices").innerHTML = choices.map(ch => `
+    <button class="btn btn-secondary btn-sm" onclick="chooseDetectiveFix('${tok.id}', '${ch.replace(/'/g, "\\'")}')">${ch}</button>
+  `).join("");
+  picker.classList.add("show");
+}
+
+function chooseDetectiveFix(tokenId, chosenText) {
+  const curCase = detectiveState.cases[detectiveState.caseIdx];
+  const tok = curCase.tokens.find(t => t.id === tokenId);
+  const fb = document.getElementById("detective-feedback");
+
+  if (chosenText === tok.correct) {
+    detectiveState.fixedIds.add(tokenId);
+    detectiveState.selectedTokenId = null;
+    document.getElementById("detective-picker").classList.remove("show");
+    recordAnswer(true, 10);
+    fb.className = "feedback-box show ok";
+    fb.innerHTML = `<div><strong>${randomPraise()}</strong> ${tok.explanation}</div>`;
+    renderDetective();
+
+    const totalErrors = detectiveState.cases.reduce((acc, c) => acc + c.tokens.filter(t => t.isError).length, 0);
+    if (detectiveState.fixedIds.size === totalErrors) {
+      fb.innerHTML += `<div style="margin-top:8px;"><strong>🎉 Case Files Closed!</strong> You spotted all 9 reported-speech bugs! <button class="btn btn-primary btn-sm" style="margin-left:8px;" onclick="switchScreen('train')">Next: Sentence Train ➡️</button></div>`;
+      if (!state.completedGames.detective) {
+        state.completedGames.detective = true;
+        document.getElementById("tab-detective").classList.add("done");
+        launchConfetti();
+      }
+    }
+  } else {
+    recordAnswer(false, 0);
+    fb.className = "feedback-box show err";
+    fb.innerHTML = `<div><strong>${randomEncourage()}</strong> "${chosenText}" doesn't fit here. Try another option!</div>`;
+  }
+}
+
+function nextDetectiveCase() {
+  if (detectiveState.caseIdx < detectiveState.cases.length - 1) {
+    detectiveState.caseIdx += 1;
+    detectiveState.selectedTokenId = null;
+    document.getElementById("detective-picker").classList.remove("show");
+    document.getElementById("detective-feedback").className = "feedback-box";
+    renderDetective();
+  }
+}
+
+/* =========================================================
+   GAME 3: SENTENCE TRAIN (8 reported-speech sentences)
+   Verified by wagon ID sequence (not screen position).
+========================================================= */
+const TRAIN_SENTENCES = [
+  {
+    id: "t1",
+    direct: 'Sam: "I will install the anti-virus software tomorrow."',
+    note: "Yes — 'will' becomes 'would' and 'tomorrow' becomes 'the next day'.",
+    wagons: [
+      { id: "w1", text: "Sam said" },
+      { id: "w2", text: "he would install" },
+      { id: "w3", text: "the anti-virus software" },
+      { id: "w4", text: "the next day." }
+    ]
+  },
+  {
+    id: "t2",
+    direct: 'Teacher: "Did you charge your tablets last night?"',
+    note: "Spot on — 'if' + statement word order + past perfect ('had charged').",
+    wagons: [
+      { id: "w1", text: "The teacher asked us" },
+      { id: "w2", text: "if we had charged" },
+      { id: "w3", text: "our tablets" },
+      { id: "w4", text: "the night before." }
+    ]
+  },
+  {
+    id: "t3",
+    direct: 'Maya: "I am uploading the photos to a shared folder now."',
+    note: "Great — present continuous shifts to past continuous, and 'now' becomes 'then'.",
+    wagons: [
+      { id: "w1", text: "Maya told me" },
+      { id: "w2", text: "she was uploading" },
+      { id: "w3", text: "the photos to a shared folder" },
+      { id: "w4", text: "then." }
+    ]
+  },
+  {
+    id: "t4",
+    direct: 'Dad: "Where did you put the TV remote control?"',
+    note: "Nice — wh- question word order ('where I had put', not 'where had I put').",
+    wagons: [
+      { id: "w1", text: "Dad asked me" },
+      { id: "w2", text: "where I had put" },
+      { id: "w3", text: "the TV" },
+      { id: "w4", text: "remote control." }
+    ]
+  },
+  {
+    id: "t5",
+    direct: 'Dr Patel: "You must carry out the research next week."',
+    note: "Correct — 'must' changes to 'had to' and 'next week' becomes 'the following week'.",
+    wagons: [
+      { id: "w1", text: "Dr Patel told us" },
+      { id: "w2", text: "we had to" },
+      { id: "w3", text: "carry out the research" },
+      { id: "w4", text: "the following week." }
+    ]
+  },
+  {
+    id: "t6",
+    direct: 'Liam: "Can you connect the wireless speakers to my phone?"',
+    note: "Well done — 'whether' + statement word order + 'could'.",
+    wagons: [
+      { id: "w1", text: "Liam asked me" },
+      { id: "w2", text: "whether I could connect" },
+      { id: "w3", text: "the wireless speakers" },
+      { id: "w4", text: "to his phone." }
+    ]
+  },
+  {
+    id: "t7",
+    direct: 'Zoe: "We are going to test our new invention today."',
+    note: "Exact — 'are going to' becomes 'were going to' and 'today' becomes 'that day'.",
+    wagons: [
+      { id: "w1", text: "Zoe said" },
+      { id: "w2", text: "they were going to test" },
+      { id: "w3", text: "their new invention" },
+      { id: "w4", text: "that day." }
+    ]
+  },
+  {
+    id: "t8",
+    direct: 'Ben: "Why is the Wi-Fi signal so weak at the moment?"',
+    note: "Super — wh- question with backshift ('why the Wi-Fi signal was') + 'at that moment'.",
+    wagons: [
+      { id: "w1", text: "Ben asked" },
+      { id: "w2", text: "why the Wi-Fi signal" },
+      { id: "w3", text: "was so weak" },
+      { id: "w4", text: "at that moment." }
+    ]
+  }
+];
+
+let trainState = {
+  list: [],
+  idx: 0,
+  placedIds: [],
+  poolWagons: [],
+  solvedCount: 0,
+  currentSolved: false
+};
+
+function initTrain() {
+  trainState = {
+    list: shuffleArray(TRAIN_SENTENCES),
+    idx: 0,
+    placedIds: [],
+    poolWagons: [],
+    solvedCount: 0,
+    currentSolved: false
+  };
+  loadTrainSentence();
+}
+
+function loadTrainSentence() {
+  const item = trainState.list[trainState.idx];
+  trainState.placedIds = [];
+  trainState.poolWagons = shuffleArray(item.wagons);
+  trainState.currentSolved = false;
+
+  document.getElementById("train-feedback").className = "feedback-box";
+  document.getElementById("train-next-btn").style.display = "none";
+  document.getElementById("train-check-btn").style.display = "inline-flex";
+  document.getElementById("train-clear-btn").style.display = "inline-flex";
+  document.getElementById("train-track").classList.remove("bridge-pass");
+  renderTrain();
+}
+
+function renderTrain() {
+  const total = trainState.list.length;
+  const pct = Math.round((trainState.solvedCount / total) * 100);
+  document.getElementById("prog-train").style.width = `${pct}%`;
+  document.getElementById("badge-train").textContent = `${trainState.solvedCount}/${total}`;
+  document.getElementById("home-stat-train").textContent = `${trainState.solvedCount}/${total}`;
+
+  const item = trainState.list[trainState.idx];
+  document.getElementById("train-counter").textContent = `Sentence ${trainState.idx + 1} of ${total}`;
+  document.getElementById("train-direct").textContent = item.direct;
+
+  const track = document.getElementById("train-track");
+  track.innerHTML = `<span class="engine-badge">🚂 Engine</span>` + trainState.placedIds.map(id => {
+    const w = item.wagons.find(x => x.id === id);
+    return `<button class="wagon placed" ${trainState.currentSolved ? "disabled" : ""} onclick="removeWagon('${w.id}')">${w.text}</button>`;
+  }).join("");
+
+  const pool = document.getElementById("train-pool");
+  const unplaced = trainState.poolWagons.filter(w => !trainState.placedIds.includes(w.id));
+  pool.innerHTML = unplaced.length
+    ? unplaced.map(w => `<button class="wagon" ${trainState.currentSolved ? "disabled" : ""} onclick="placeWagon('${w.id}')">${w.text}</button>`).join("")
+    : `<span style="color:var(--text-muted); font-size:0.88rem;">All wagons attached! Tap <strong>Check Train</strong>.</span>`;
+}
+
+function placeWagon(id) {
+  if (trainState.currentSolved) return;
+  if (!trainState.placedIds.includes(id)) {
+    trainState.placedIds.push(id);
+    renderTrain();
+  }
+}
+
+function removeWagon(id) {
+  if (trainState.currentSolved) return;
+  trainState.placedIds = trainState.placedIds.filter(x => x !== id);
+  renderTrain();
+}
+
+function resetCurrentTrain() {
+  if (trainState.currentSolved) return;
+  trainState.placedIds = [];
+  document.getElementById("train-feedback").className = "feedback-box";
+  renderTrain();
+}
+
+function shuffleCurrentTrain() {
+  if (trainState.currentSolved) return;
+  const item = trainState.list[trainState.idx];
+  trainState.poolWagons = shuffleArray(item.wagons);
+  renderTrain();
+}
+
+function checkTrain() {
+  const item = trainState.list[trainState.idx];
+  const fb = document.getElementById("train-feedback");
+
+  if (trainState.placedIds.length < item.wagons.length) {
+    fb.className = "feedback-box show info";
+    fb.innerHTML = `<div>Attach all ${item.wagons.length} wagons before crossing the bridge!</div>`;
+    return;
+  }
+
+  const expectedIds = item.wagons.map(w => w.id);
+  const isCorrect = expectedIds.every((id, idx) => trainState.placedIds[idx] === id);
+
+  if (isCorrect) {
+    trainState.currentSolved = true;
+    trainState.solvedCount += 1;
+    recordAnswer(true, 10);
+    document.getElementById("train-track").classList.add("bridge-pass");
+    document.getElementById("train-check-btn").style.display = "none";
+    document.getElementById("train-clear-btn").style.display = "none";
+
+    fb.className = "feedback-box show ok";
+    fb.innerHTML = `<div><strong>🚂 Choo-choo! Bridge crossed!</strong> ${item.note}</div>`;
+
+    if (trainState.idx < trainState.list.length - 1) {
+      document.getElementById("train-next-btn").style.display = "inline-flex";
+    } else {
+      fb.innerHTML += `<div style="margin-top:8px;"><strong>🎉 All 8 Trains Completed!</strong> <button class="btn btn-primary btn-sm" style="margin-left:8px;" onclick="switchScreen('chat')">Next: Chat Simulator ➡️</button></div>`;
+      if (!state.completedGames.train) {
+        state.completedGames.train = true;
+        document.getElementById("tab-train").classList.add("done");
+        launchConfetti();
+      }
+    }
+    renderTrain();
+  } else {
+    recordAnswer(false, 0);
+    fb.className = "feedback-box show err";
+    fb.innerHTML = `<div><strong>${randomEncourage()}</strong> Check the word order after the reporting verb (subject before verb!) and tap a wagon to move it.</div>`;
+  }
+}
+
+function nextTrain() {
+  if (trainState.idx < trainState.list.length - 1) {
+    trainState.idx += 1;
+    loadTrainSentence();
+  }
+}
+
+/* =========================================================
+   GAME 4: CHAT SIMULATOR (8 turns, teenage register,
+   collocations, functional phrases & reported speech)
+========================================================= */
+const CHAT_TURNS = [
+  {
+    id: "ch1",
+    incoming: "Hey! Are you ready for our science presentation tomorrow? Did you print out our notes yet?",
+    options: [
+      {
+        id: "a",
+        text: "Not yet! Mum said I had to charge my phone and clean my desk first, so I'm doing it now.",
+        correct: true,
+        feedback: "Spot on! Natural reported speech ('said I had to') + 'charge my phone'."
+      },
+      {
+        id: "b",
+        text: "Not yet! Mum told I must charge my phone first, so I'm doing it now.",
+        correct: false,
+        feedback: "'Tell' needs an object ('told me'), and 'must' shifts to 'had to' in reported speech."
+      },
+      {
+        id: "c",
+        text: "Not yet! Mum said I had to connect electricity into my phone first.",
+        correct: false,
+        feedback: "We say 'charge a phone', not 'connect electricity into a phone'."
+      }
+    ]
+  },
+  {
+    id: "ch2",
+    incoming: "No worries! By the way, I tried opening our shared folder on the school tablet, and the browser crashed twice.",
+    options: [
+      {
+        id: "a",
+        text: "What a pity! Save a copy on your USB stick just in case the Wi-Fi drops tomorrow.",
+        correct: true,
+        feedback: "Great! Natural reaction ('What a pity!') + accurate unit nouns ('USB stick', 'Wi-Fi')."
+      },
+      {
+        id: "b",
+        text: "What a pity! Save a copy on your selfie stick just in case the router drops tomorrow.",
+        correct: false,
+        feedback: "A 'selfie stick' holds a phone for photos; files go on a 'USB stick'!"
+      },
+      {
+        id: "c",
+        text: "What a waste of time! Put it on your remote control for tomorrow.",
+        correct: false,
+        feedback: "A 'remote control' changes TV channels—it doesn't store computer files."
+      }
+    ]
+  },
+  {
+    id: "ch3",
+    incoming: "Good idea! Look at this video I found—a teenage programmer invented a smart glove that translates sign language into speech!",
+    options: [
+      {
+        id: "a",
+        text: "That's so cool! Did you find out how the software works?",
+        correct: true,
+        feedback: "Brilliant! 'That's so cool!' + 'find out' (get information) + 'software'."
+      },
+      {
+        id: "b",
+        text: "That's so cool! Did you come up with how the hardware works?",
+        correct: false,
+        feedback: "'Come up with' means invent/think of an idea; to learn information, use 'find out'."
+      },
+      {
+        id: "c",
+        text: "That's so cool! Did you discover a new smart glove yesterday?",
+        correct: false,
+        feedback: "Inventions are 'invented', whereas things already in nature are 'discovered'."
+      }
+    ]
+  },
+  {
+    id: "ch4",
+    incoming: "Yeah, it uses artificial intelligence to read finger movements! Mr Evans asked me if I wanted to show the clip in class.",
+    options: [
+      {
+        id: "a",
+        text: "Definitely! Let's connect the laptop to the classroom speakers so everyone can hear clearly.",
+        correct: true,
+        feedback: "Spot on! 'Connect ... to the speakers' is the exact collocation."
+      },
+      {
+        id: "b",
+        text: "Definitely! Let's charge the laptop to the classroom headphones so everyone can hear.",
+        correct: false,
+        feedback: "You 'connect' a device to 'speakers' for a whole class to hear—not 'charge' to 'headphones'."
+      },
+      {
+        id: "c",
+        text: "Definitely! Mr Evans asked me if did I want to show it on the scanner.",
+        correct: false,
+        feedback: "Watch word order ('if I wanted', not 'if did I want'), and a scanner copies paper onto a PC."
+      }
+    ]
+  },
+  {
+    id: "ch5",
+    incoming: "Wait—can I try these headphones on first to check the sound level on the video?",
+    options: [
+      {
+        id: "a",
+        text: "Sure! Turn the volume down a bit though—it was super loud last time.",
+        correct: true,
+        feedback: "Nice! 'Turn the volume down' fits loudness perfectly."
+      },
+      {
+        id: "b",
+        text: "Sure! Turn the signal down a bit though—it was super loud last time.",
+        correct: false,
+        feedback: "'Signal' is mobile network strength; loudness is 'volume'."
+      },
+      {
+        id: "c",
+        text: "Sure! Turn the pop-up down a bit though—it was super loud last time.",
+        correct: false,
+        feedback: "A 'pop-up' is a sudden advert window on a website, not sound level."
+      }
+    ]
+  },
+  {
+    id: "ch6",
+    incoming: "Haha, good call! Yesterday you told me you were nervous about speaking in front of the class. How are you feeling now?",
+    options: [
+      {
+        id: "a",
+        text: "Much better! We carried out all the research properly, so we know our topic inside out.",
+        correct: true,
+        feedback: "Awesome! 'Carried out all the research' uses the right verb + noun collocation."
+      },
+      {
+        id: "b",
+        text: "Much better! We made all the research properly, so we know our topic inside out.",
+        correct: false,
+        feedback: "Remember: we 'do' or 'carry out' research, never 'make' research."
+      },
+      {
+        id: "c",
+        text: "Much better! Yesterday I said you I was nervous, but now I'm ready.",
+        correct: false,
+        feedback: "'Say' cannot take a direct personal object ('said you'); use 'told you'."
+      }
+    ]
+  },
+  {
+    id: "ch7",
+    incoming: "Keep going! You'll do fine. Shall we take a quick selfie with our volcano model before we pack it away?",
+    options: [
+      {
+        id: "a",
+        text: "Yes, let's take a selfie! Then I'll post it on the school science club blog.",
+        correct: true,
+        feedback: "Spot on! 'Take a selfie' + 'post it on the ... blog'."
+      },
+      {
+        id: "b",
+        text: "Yes, let's make a selfie! Then I'll scan it on the school science club blog.",
+        correct: false,
+        feedback: "Use 'take a selfie' (not 'make') and 'post' online (not 'scan')."
+      },
+      {
+        id: "c",
+        text: "Yes, let's take a selfie! Then a hacker will moderate it on our blog.",
+        correct: false,
+        feedback: "A 'hacker' breaks into computers illegally; a 'moderator' checks forum posts."
+      }
+    ]
+  },
+  {
+    id: "ch8",
+    incoming: "Awesome! Do you think we'll win first prize at the science fair on Friday?",
+    options: [
+      {
+        id: "a",
+        text: "Let's hope so! Even the web designer who judged the practice round said our project was brilliant.",
+        correct: true,
+        feedback: "Well done! 'Let's hope so!' + natural reported speech ('said our project was')."
+      },
+      {
+        id: "b",
+        text: "Let's hope so! Even the judge told our project is brilliant.",
+        correct: false,
+        feedback: "'Told' needs an object ('told us'), and 'is' should backshift to 'was'."
+      },
+      {
+        id: "c",
+        text: "What a waste of time! Even the judge said our project will be brilliant yesterday.",
+        correct: false,
+        feedback: "Inconsistent meaning and tense ('will' should backshift to 'would')."
+      }
+    ]
+  }
+];
+
+let chatState = {
+  turnIdx: 0,
+  answered: false,
+  completedCount: 0
+};
+
+function initChat() {
+  chatState = {
+    turnIdx: 0,
+    answered: false,
+    completedCount: 0
+  };
+  document.getElementById("chat-window").innerHTML = "";
+  loadChatTurn();
+}
+
+function loadChatTurn() {
+  const total = CHAT_TURNS.length;
+  const pct = Math.round((chatState.completedCount / total) * 100);
+  document.getElementById("prog-chat").style.width = `${pct}%`;
+  document.getElementById("badge-chat").textContent = `${chatState.completedCount}/${total}`;
+  document.getElementById("home-stat-chat").textContent = `${chatState.completedCount}/${total}`;
+
+  chatState.answered = false;
+  document.getElementById("chat-feedback").className = "feedback-box";
+  document.getElementById("chat-next-btn").style.display = "none";
+
+  const turn = CHAT_TURNS[chatState.turnIdx];
+  appendChatBubble("Leo", turn.incoming, "friend");
+
+  const opts = shuffleArray(turn.options);
+  document.getElementById("chat-options-wrap").style.display = "block";
+  document.getElementById("chat-options").innerHTML = opts.map(o => `
+    <button class="option-btn" data-opt-id="${o.id}" onclick="chooseChatReply('${o.id}')">${o.text}</button>
+  `).join("");
+}
+
+function appendChatBubble(sender, text, who) {
+  const win = document.getElementById("chat-window");
+  const div = document.createElement("div");
+  div.className = `chat-bubble ${who}`;
+  div.innerHTML = `<span class="chat-sender">${sender}</span>${text}`;
+  win.appendChild(div);
+  win.scrollTop = win.scrollHeight;
+}
+
+function chooseChatReply(optId) {
+  if (chatState.answered) return;
+  const turn = CHAT_TURNS[chatState.turnIdx];
+  const chosen = turn.options.find(o => o.id === optId);
+  const correctOpt = turn.options.find(o => o.correct);
+
+  document.querySelectorAll("#chat-options .option-btn").forEach(btn => {
+    btn.disabled = true;
+    const id = btn.dataset.optId;
+    if (id === correctOpt.id) btn.classList.add("correct");
+    else if (id === optId) btn.classList.add("wrong");
+  });
+
+  chatState.answered = true;
+  chatState.completedCount += 1;
+
+  const fb = document.getElementById("chat-feedback");
+  if (chosen.correct) {
+    recordAnswer(true, 10);
+    appendChatBubble("You", chosen.text, "me");
+    fb.className = "feedback-box show ok";
+    fb.innerHTML = `<div><strong>${randomPraise()}</strong> ${chosen.feedback}</div>`;
+  } else {
+    recordAnswer(false, 0);
+    appendChatBubble("You", correctOpt.text, "me");
+    fb.className = "feedback-box show err";
+    fb.innerHTML = `<div><strong>${randomEncourage()}</strong> ${chosen.feedback}<br><em>Best reply:</em> "${correctOpt.text}"</div>`;
+  }
+
+  const pct = Math.round((chatState.completedCount / CHAT_TURNS.length) * 100);
+  document.getElementById("prog-chat").style.width = `${pct}%`;
+  document.getElementById("badge-chat").textContent = `${chatState.completedCount}/${CHAT_TURNS.length}`;
+  document.getElementById("home-stat-chat").textContent = `${chatState.completedCount}/${CHAT_TURNS.length}`;
+
+  if (chatState.turnIdx < CHAT_TURNS.length - 1) {
+    document.getElementById("chat-next-btn").style.display = "inline-flex";
+  } else {
+    document.getElementById("chat-options-wrap").style.display = "none";
+    fb.innerHTML += `<div style="margin-top:8px;"><strong>🎉 Chat Finished!</strong> Ready for the final Escape Room? <button class="btn btn-primary btn-sm" style="margin-left:8px;" onclick="switchScreen('escape')">Next: Escape Room ➡️</button></div>`;
+    if (!state.completedGames.chat) {
+      state.completedGames.chat = true;
+      document.getElementById("tab-chat").classList.add("done");
+      launchConfetti();
+    }
+  }
+}
+
+function nextChatTurn() {
+  if (chatState.turnIdx < CHAT_TURNS.length - 1) {
+    chatState.turnIdx += 1;
+    loadChatTurn();
+  }
+}
+
+/* =========================================================
+   GAME 5: ESCAPE ROOM (4 doors x 2 puzzles = 8 puzzles)
+   Mixes: gap-fill with word bank + distractors,
+   definition riddles, and key-word transformations (<=3 words).
+========================================================= */
+const ESCAPE_DOORS = [
+  {
+    id: "door1",
+    name: "Door 1: Server Room",
+    code: "404",
+    puzzles: [
+      {
+        id: "e1",
+        type: "Gap-Fill (Word Bank)",
+        prompt: "Complete the security rule on the server room door:",
+        sub: "Before leaving the lab, always ______ your computer from the wall socket and lock the screen.",
+        options: [
+          { id: "a", text: "unplug / plug out", skip: true },
+          { id: "b", text: "plug in", correct: false }
+        ],
+        // Clean word bank with exact unit items + distractors
+        bank: [
+          { id: "b1", text: "scan", correct: true, explain: "'Scan' means copy a paper document onto a computer." },
+          { id: "b2", text: "type", correct: false, explain: "'Type' means write using a keyboard." },
+          { id: "b3", text: "charge", correct: false, explain: "'Charge' means put electricity into a battery." },
+          { id: "b4", text: "crash", correct: false, explain: "'Crash' means stop working suddenly." }
+        ],
+        subOverride: "To turn our paper lab map into a PDF file on the PC, we first need to ______ the sheet."
+      },
+      {
+        id: "e2",
+        type: "Key-Word Transformation",
+        prompt: 'Direct: "I will help you install the software tomorrow," Maya told Ben.',
+        keyword: "WOULD",
+        sub: "Maya told Ben that she ______ him install the software the next day.",
+        options: [
+          { id: "o1", text: "would help", correct: true, explain: "In reported speech, 'will help' backshifts to 'would help' (2 words, using WOULD)." },
+          { id: "o2", text: "would helped", correct: false, explain: "After 'would', use the base verb 'help', not 'helped'." },
+          { id: "o3", text: "will would help", correct: false, explain: "Never use 'will' and 'would' together." },
+          { id: "o4", text: "would have help", correct: false, explain: "The simple backshift of 'will help' is 'would help'." }
+        ]
+      }
+    ]
+  },
+  {
+    id: "door2",
+    name: "Door 2: Robotics Lab",
+    code: "812",
+    puzzles: [
+      {
+        id: "e3",
+        type: "Definition Riddle",
+        prompt: "Crack the riddle to unlock the keypad:",
+        sub: "I am a person who writes computer programs and code to make apps and games work. Who am I?",
+        options: [
+          { id: "o1", text: "a programmer", correct: true, explain: "A 'programmer' writes computer programs." },
+          { id: "o2", text: "a blogger", correct: false, explain: "A 'blogger' writes articles on a website." },
+          { id: "o3", text: "a moderator", correct: false, explain: "A 'moderator' checks forum posts and deletes bad ones." },
+          { id: "o4", text: "a hacker", correct: false, explain: "A 'hacker' breaks into computers or websites illegally." }
+        ]
+      },
+      {
+        id: "e4",
+        type: "Key-Word Transformation",
+        prompt: 'Direct: "Did you invent this solar charger yourself?" Leo asked Sara.',
+        keyword: "IF",
+        sub: "Leo asked Sara ______ invented that solar charger herself.",
+        options: [
+          { id: "o1", text: "if she had", correct: true, explain: "'If' + subject 'she' + past perfect 'had' (3 words, using IF)." },
+          { id: "o2", text: "if had she", correct: false, explain: "Reported questions use statement word order: 'if she had', not 'if had she'." },
+          { id: "o3", text: "if she has", correct: false, explain: "Past simple 'Did you invent' backshifts to past perfect 'had invented'." },
+          { id: "o4", text: "if did she", correct: false, explain: "Do not use 'did' in a reported yes/no question." }
+        ]
+      }
+    ]
+  },
+  {
+    id: "door3",
+    name: "Door 3: Space Observatory",
+    code: "950",
+    puzzles: [
+      {
+        id: "e5",
+        type: "Gap-Fill (Word Bank)",
+        prompt: "Choose the right verb phrase from the word bank:",
+        subOverride: "Our astronomy club worked all weekend to ______ a clever solution for cooling the telescope camera.",
+        bank: [
+          { id: "b1", text: "come up with", correct: true, explain: "'Come up with' means think of a new idea or solution." },
+          { id: "b2", text: "find out", correct: false, explain: "'Find out' means get information, not invent a solution." },
+          { id: "b3", text: "print out", correct: false, explain: "'Print out' means make a paper copy from a computer." },
+          { id: "b4", text: "plug in", correct: false, explain: "'Plug in' means connect a device to electricity." }
+        ]
+      },
+      {
+        id: "e6",
+        type: "Key-Word Transformation",
+        prompt: 'Direct: "You must carry out the experiment safely," the teacher said to us.',
+        keyword: "TO",
+        sub: "The teacher told us we ______ out the experiment safely.",
+        options: [
+          { id: "o1", text: "had to carry", correct: true, explain: "'Must' becomes 'had to' + base verb 'carry' (3 words, using TO)." },
+          { id: "o2", text: "must to carry", correct: false, explain: "We never say 'must to'; in reported speech 'must' changes to 'had to'." },
+          { id: "o3", text: "had to make", correct: false, explain: "The collocation is 'carry out an experiment', not 'make'." },
+          { id: "o4", text: "have to carry", correct: false, explain: "After past 'told us', backshift to 'had to carry'." }
+        ]
+      }
+    ]
+  },
+  {
+    id: "door4",
+    name: "Door 4: Main Exit",
+    code: "777",
+    puzzles: [
+      {
+        id: "e7",
+        type: "Definition Riddle",
+        prompt: "Final security lock — solve this riddle:",
+        sub: "I am the flat part of a computer, tablet, or phone that displays graphics, videos, and text. What am I?",
+        options: [
+          { id: "o1", text: "a screen / monitor", correct: true, explain: "A 'screen' or 'monitor' displays graphics and text." },
+          { id: "o2", text: "a keyboard", correct: false, explain: "A 'keyboard' is the set of keys used for typing." },
+          { id: "o3", text: "a router", correct: false, explain: "A 'router' sends a Wi-Fi signal around a building." },
+          { id: "o4", text: "a video camera", correct: false, explain: "A 'video camera' records video rather than displaying computer text." }
+        ]
+      },
+      {
+        id: "e8",
+        type: "Key-Word Transformation",
+        prompt: 'Direct: "I downloaded the files yesterday," Tom said.',
+        keyword: "BEFORE",
+        sub: "Tom said he had downloaded the files ______.",
+        options: [
+          { id: "o1", text: "the day before", correct: true, explain: "In reported speech, 'yesterday' changes to 'the day before' (3 words, using BEFORE)." },
+          { id: "o2", text: "a day before", correct: false, explain: "The standard time shift for 'yesterday' is 'the day before'." },
+          { id: "o3", text: "before yesterday", correct: false, explain: "'Before yesterday' does not match reported-speech time shift rules." },
+          { id: "o4", text: "the night before", correct: false, explain: "'The night before' replaces 'last night', whereas 'yesterday' becomes 'the day before'." }
+        ]
+      }
+    ]
+  }
+];
+
+let escapeState = {
+  doorIdx: 0,
+  puzzleIdx: 0,
+  unlockedDoors: 0,
+  solvedPuzzles: 0,
+  stepAnswered: false
+};
+
+function initEscape() {
+  escapeState = {
+    doorIdx: 0,
+    puzzleIdx: 0,
+    unlockedDoors: 0,
+    solvedPuzzles: 0,
+    stepAnswered: false
+  };
+  renderEscape();
+}
+
+function renderEscape() {
+  const totalPuzzles = ESCAPE_DOORS.length * 2;
+  const pct = Math.round((escapeState.solvedPuzzles / totalPuzzles) * 100);
+  document.getElementById("prog-escape").style.width = `${pct}%`;
+  document.getElementById("badge-escape").textContent = `${escapeState.unlockedDoors}/4`;
+  document.getElementById("home-stat-escape").textContent = `${escapeState.unlockedDoors}/4 doors`;
+
+  document.getElementById("escape-door-label").textContent = `Door ${escapeState.doorIdx + 1} of 4`;
+
+  const doorsBar = document.getElementById("doors-bar");
+  doorsBar.innerHTML = ESCAPE_DOORS.map((d, idx) => {
+    const unlocked = idx < escapeState.unlockedDoors;
+    const active = idx === escapeState.doorIdx && !unlocked;
+    const cls = ["door-pill", unlocked ? "unlocked" : "", active ? "active" : ""].filter(Boolean).join(" ");
+    return `<div class="${cls}">${unlocked ? `🔓 ${d.code}` : `🔒 Door ${idx + 1}`}</div>`;
+  }).join("");
+
+  const door = ESCAPE_DOORS[escapeState.doorIdx];
+  const puz = door.puzzles[escapeState.puzzleIdx];
+  escapeState.stepAnswered = false;
+
+  document.getElementById("escape-feedback").className = "feedback-box";
+  document.getElementById("escape-next-btn").style.display = "none";
+
+  document.getElementById("escape-puzzle-tag").innerHTML =
+    `${door.name} • Puzzle ${escapeState.puzzleIdx + 1} of 2 (${puz.type})` +
+    (puz.keyword ? `<span class="keyword-tag">KEY WORD: ${puz.keyword}</span>` : "");
+
+  document.getElementById("escape-prompt").textContent = puz.prompt;
+  document.getElementById("escape-sub").textContent = puz.subOverride || puz.sub;
+
+  const choicesEl = document.getElementById("escape-choices");
+  if (puz.bank) {
+    const shuffledBank = shuffleArray(puz.bank);
+    choicesEl.innerHTML = `<div class="word-bank">${shuffledBank.map(item => `
+      <button class="bank-chip" data-opt-id="${item.id}" onclick="answerEscape('${item.id}')">${item.text}</button>
+    `).join("")}</div>`;
+  } else {
+    const shuffledOpts = shuffleArray(puz.options);
+    choicesEl.innerHTML = `<div class="option-list">${shuffledOpts.map(item => `
+      <button class="option-btn" data-opt-id="${item.id}" onclick="answerEscape('${item.id}')">${item.text}</button>
+    `).join("")}</div>`;
+  }
+}
+
+function answerEscape(optId) {
+  if (escapeState.stepAnswered) return;
+  const door = ESCAPE_DOORS[escapeState.doorIdx];
+  const puz = door.puzzles[escapeState.puzzleIdx];
+  const list = puz.bank || puz.options;
+  const chosen = list.find(x => x.id === optId);
+  const correctItem = list.find(x => x.correct);
+
+  const fb = document.getElementById("escape-feedback");
+
+  if (!chosen.correct) {
+    recordAnswer(false, 0);
+    fb.className = "feedback-box show err";
+    fb.innerHTML = `<div><strong>${randomEncourage()}</strong> ${chosen.explain} Try again to crack the lock!</div>`;
+    return;
+  }
+
+  escapeState.stepAnswered = true;
+  escapeState.solvedPuzzles += 1;
+  recordAnswer(true, 15);
+
+  document.querySelectorAll("#escape-choices button").forEach(btn => {
+    btn.disabled = true;
+    if (btn.dataset.optId === correctItem.id) {
+      btn.style.background = "var(--success-soft)";
+      btn.style.borderColor = "var(--success)";
+      btn.style.color = "#14532d";
+    }
+  });
+
+  fb.className = "feedback-box show ok";
+  fb.innerHTML = `<div><strong>${randomPraise()}</strong> ${chosen.explain}</div>`;
+
+  const nextBtn = document.getElementById("escape-next-btn");
+  if (escapeState.puzzleIdx === 0) {
+    nextBtn.textContent = "Puzzle 2 of Door ➡️";
+    nextBtn.style.display = "inline-flex";
+  } else {
+    escapeState.unlockedDoors += 1;
+    fb.innerHTML += `<div style="margin-top:6px;"><strong>🔓 ${door.name} Unlocked!</strong> Code revealed: <strong>${door.code}</strong></div>`;
+
+    if (escapeState.doorIdx < ESCAPE_DOORS.length - 1) {
+      nextBtn.textContent = `Go to Door ${escapeState.doorIdx + 2} ➡️`;
+      nextBtn.style.display = "inline-flex";
+    } else {
+      if (!state.completedGames.escape) {
+        state.completedGames.escape = true;
+        document.getElementById("tab-escape").classList.add("done");
+        launchConfetti();
+      }
+      fb.innerHTML += `<div style="margin-top:10px;"><strong>🎉 YOU ESCAPED THE LAB!</strong> All 4 doors are open! <button class="btn btn-success btn-sm" style="margin-left:8px;" onclick="switchScreen('scoreboard')">View Final Scoreboard 🏆</button></div>`;
+    }
+  }
+
+  const totalPuzzles = ESCAPE_DOORS.length * 2;
+  const pct = Math.round((escapeState.solvedPuzzles / totalPuzzles) * 100);
+  document.getElementById("prog-escape").style.width = `${pct}%`;
+  document.getElementById("badge-escape").textContent = `${escapeState.unlockedDoors}/4`;
+  document.getElementById("home-stat-escape").textContent = `${escapeState.unlockedDoors}/4 doors`;
+}
+
+function nextEscapeStep() {
+  if (escapeState.puzzleIdx === 0) {
+    escapeState.puzzleIdx = 1;
+    renderEscape();
+  } else if (escapeState.doorIdx < ESCAPE_DOORS.length - 1) {
+    escapeState.doorIdx += 1;
+    escapeState.puzzleIdx = 0;
+    renderEscape();
+  }
+}
+
+/* =========================================================
+   FINAL SCOREBOARD & RESET
+========================================================= */
+function renderScoreboard() {
+  document.getElementById("stat-points").textContent = state.score;
+  document.getElementById("stat-correct").textContent = state.totalCorrect;
+  document.getElementById("stat-best-streak").textContent = state.bestStreak;
+
+  let rank = "Junior Gadget Explorer 🔍";
+  if (state.score >= 420) rank = "Chief Innovation Architect 🚀";
+  else if (state.score >= 300) rank = "Senior Robotics Engineer 🤖";
+  else if (state.score >= 180) rank = "Digital Lab Specialist 💡";
+  else if (state.score >= 80) rank = "Junior Tech Cadet ⚡";
+
+  document.getElementById("final-rank").textContent = rank;
+
+  const doneCount = Object.values(state.completedGames).filter(Boolean).length;
+  document.getElementById("final-summary-text").textContent =
+    `You have completed ${doneCount} of 5 challenges and unlocked ${state.unlockedBuildings} of 6 town buildings!`;
+
+  renderCityMaps();
+}
+
+function resetEntireApp() {
+  state.score = 0;
+  state.streak = 0;
+  state.bestStreak = 0;
+  state.totalCorrect = 0;
+  state.unlockedBuildings = 0;
+  state.completedGames = {
+    mine: false,
+    detective: false,
+    train: false,
+    chat: false,
+    escape: false
+  };
+
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("done"));
+  updateHUD();
+  renderCityMaps();
+  initMinesweeper(false);
+  initDetective();
+  initTrain();
+  initChat();
+  initEscape();
+  switchScreen("home");
+  showToast("🔄 New playthrough started!");
+}
+
+
+/* =========================================================
+   BOOT
+========================================================= */
+window.addEventListener("DOMContentLoaded", () => {
+  updateHUD();
+  renderCityMaps();
+  initMinesweeper(false);
+  initDetective();
+  initTrain();
+  initChat();
+  initEscape();
+});
+</script>
+</body>
+</html>
